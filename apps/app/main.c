@@ -516,9 +516,18 @@ int main(int argc, const char *argv[]) {
     }
 
     /* load additional iBoot HMACs from external file */
-    if (config.filter_iboot && getenv(IBOOT_HMACS_VAR)) {
-        if (iboot_load_aux_hmacs(getenv(IBOOT_HMACS_VAR)) != 0) {
-            return -1;
+    if (config.filter_iboot) {
+        char *var = getenv(IBOOT_HMACS_VAR);
+
+        /* also allow the old variable name */
+        if (!var) {
+            var = getenv(IBOOT_HMACS_VAR_OLD);
+        }
+
+        if (var) {
+            if (iboot_load_aux_hmacs(var) != 0) {
+                return -1;
+            }
         }
     }
 
