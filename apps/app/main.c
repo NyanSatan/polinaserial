@@ -28,7 +28,9 @@
 
 #define DEFAULT_DRIVER      "serial"
 
-#define APP_ARGUMENTS   ":nkilghu:r"
+#define APP_ARGUMENTS               ":nkilghu:r"
+#define APP_ARGS_ENV_VAR            "POLINA_ARGS"
+#define APP_ARGS_DISABLE_ENV_VAR    "POLINA_NO_ENV"
 
 static char opts[64] = { 0 };
 
@@ -38,6 +40,67 @@ static void app_config_init(const char *driver_opts) {
     }
 
     snprintf(opts, sizeof(opts), "%s%s", APP_ARGUMENTS, driver_opts);
+}
+
+static bool app_config_shall_use_env() {
+    if (getenv(APP_ARGS_DISABLE_ENV_VAR)) {
+        return false;
+    }
+
+    if (getenv(APP_ARGS_ENV_VAR)) {
+        return true;
+    }
+
+    return false;
+}
+
+static void env_args_tokenize(char *env, int *argc) {
+    int args_cnt = 0;
+
+    while (1) {
+        char *pch = strtok(args_cnt ? NULL : env, " ");
+        if (!pch) {
+            break;
+        }
+
+        args_cnt++;
+    }
+
+    *argc = args_cnt;
+}
+
+static void app_config_parse_env_args(int *argc, const char ***argv, const char *program_name) {
+    char *args_str = strdup(getenv(APP_ARGS_ENV_VAR));
+
+    /* splits raw string by putting terminators in place of spaces */
+    env_args_tokenize(args_str, argc);
+
+    /* argv must also contain program name */
+    (*argc)++;
+    (*argv) = calloc(*argc, sizeof(const char *));
+    (*argv)[0] = program_name;
+
+    int idx = 1;
+    int pos = 0;
+
+    while (1) {
+        if (idx == *argc) {
+            break;
+        }
+
+        char *curr_args_str = args_str + pos;
+
+        /* skip spaces if any */
+        while (*curr_args_str == ' ') {
+            curr_args_str++;
+        }
+
+        (*argv)[idx] = curr_args_str;
+
+        /* skip current string + terminator */
+        pos = (curr_args_str - args_str) + strlen(curr_args_str) + 1;
+        idx++;
+    }
 }
 
 static void app_config_load_default(polina_config_t *config) {
@@ -369,8 +432,6 @@ void app_version() {
 }
 
 static void help(const char *program_name) {
-    app_version();
-
     printf("usage: %s DRIVER <options>\n", program_name);
     printf("\n");
 
@@ -396,7 +457,14 @@ static void help(const char *program_name) {
     printf("\t-h\tshow this help menu\n");
     printf("\n");
 
-    printf("additional iBoot HMAC map can be loaded via POLINASERIAL_IBOOT_HMACS variable,\n");
+    printf("args can also be set via " APP_ARGS_ENV_VAR " env variable, for instance:\n");
+    printf("\n");
+    printf("\texport "APP_ARGS_ENV_VAR"=\"-nklir -u 20000\"\n");
+    printf("\n");
+    printf("env args can be disabled via " APP_ARGS_DISABLE_ENV_VAR " var\n");
+    printf("\n");
+
+    printf("additional iBoot HMAC map can be loaded via " IBOOT_HMACS_VAR " variable,\n");
     printf("it must be a path to a text file with the following structure:\n");
     printf("\n");
     printf("\tHMAC:FILENAME\n");
@@ -413,6 +481,25 @@ int main(int argc, const char *argv[]) {
 
     int ret = -1;
     char dev_name[PATH_MAX + 1] = { 0 };
+
+    app_version();
+
+    /* check if we shall use args from env variable */
+    if (app_config_shall_use_env()) {
+        if (argc > 1) {
+            POLINA_ERROR("cannot use command line args when " APP_ARGS_ENV_VAR " is set. Set " APP_ARGS_DISABLE_ENV_VAR "=1 to ignore it");
+            return -1;
+        }
+
+        app_config_parse_env_args(&argc, &argv, argv[0]);
+
+#if 0
+        printf("argc: %d\n", argc);
+        for (int i = 0; i < argc; i++) {
+            printf("\targv[%d]: \"%s\"\n", i, argv[i]);
+        }
+#endif
+    }
 
     /* getting driver & advancing args if needed */
     if (app_get_driver(&ctx.driver, &argc, &argv) != 0) {
