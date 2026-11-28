@@ -461,7 +461,7 @@ static void help(const char *program_name) {
     printf("\n");
     printf("\texport "APP_ARGS_ENV_VAR"=\"-nklir -u 20000\"\n");
     printf("\n");
-    printf("env args can be disabled via " APP_ARGS_DISABLE_ENV_VAR " var\n");
+    printf("env args can be disabled via " APP_ARGS_DISABLE_ENV_VAR "=1 var\n");
     printf("\n");
 
     printf("additional iBoot HMAC map can be loaded via " IBOOT_HMACS_VAR " variable,\n");
