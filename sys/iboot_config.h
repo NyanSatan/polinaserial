@@ -869,6 +869,7 @@ static const iboot_hmac_config_t iboot_hmac_config[] = {
     {0x0fa3692a0c4b1366, "drivers/apple/bic/bic.c"},
     {0x0faa335225626f0a, "platform/t6020/init.c"},
     {0x0facfb4f6f997673, "platform/t6030/reconfig_v2/reconfig_shim.c"},
+    {0x0fad8b10a1995c1b, "drivers/analogix/displayport/displayport_v1.c"},
     {0x0fb1fd22017e05b1, "drivers/nvme/nvme_ean.c"},
     {0x0fb220d6904d78c0, "platform/t8122/apciec/apciec.c"},
     {0x0fb914aa76897d5e, "platform/t6020/reconfig_v2/platform_reconfig.c"},
