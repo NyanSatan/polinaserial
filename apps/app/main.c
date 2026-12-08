@@ -459,7 +459,7 @@ static void help(const char *program_name) {
 
     printf("args can also be set via " APP_ARGS_ENV_VAR " env variable, for instance:\n");
     printf("\n");
-    printf("\texport "APP_ARGS_ENV_VAR"=\"-nklir -u 20000\"\n");
+    printf("\texport "APP_ARGS_ENV_VAR"=\"-nki -u 20000\"\n");
     printf("\n");
     printf("env args can be disabled via " APP_ARGS_DISABLE_ENV_VAR "=1 var\n");
     printf("\n");
@@ -492,13 +492,6 @@ int main(int argc, const char *argv[]) {
         }
 
         app_config_parse_env_args(&argc, &argv, argv[0]);
-
-#if 0
-        printf("argc: %d\n", argc);
-        for (int i = 0; i < argc; i++) {
-            printf("\targv[%d]: \"%s\"\n", i, argv[i]);
-        }
-#endif
     }
 
     /* getting driver & advancing args if needed */

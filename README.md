@@ -41,14 +41,14 @@ Serial port monitor program for Mac OS X and derivative platforms
 
 ### polinaserial-1.2
 * Added a feature that allows to get program arguments from environment variable instead of command line
-	* For example:
-	```sh
-	export POLINA_ARGS="-nklir -u 20000"
-	```
+	* For example, you can put the following into your shell profile:
+		```sh
+		export POLINA_ARGS="-nki -u 20000"
+		```
 
-	* Set `POLINA_NO_ENV=1` to ignore them if needed
+	* Set `POLINA_NO_ENV=1` to ignore them, if needed
 
-* Added 40 new iBoot log HMAC mappings
+* Added 30+ new iBoot log HMAC mappings
 
 ### polinaserial-1.1.5
 * Now terminal title is set to current device name
@@ -134,7 +134,7 @@ available miscellaneous options:
 
 args can also be set via POLINA_ARGS env variable, for instance:
 
-	export POLINA_ARGS="-nklir -u 20000"
+	export POLINA_ARGS="-nki -u 20000"
 
 env args can be disabled via POLINA_NO_ENV=1 var
 
