@@ -48,7 +48,7 @@ Serial port monitor program for Mac OS X and derivative platforms
 
 	* Set `POLINA_NO_ENV=1` to ignore them, if needed
 
-* Added 30+ new iBoot log HMAC mappings
+* Added 40 new iBoot log HMAC mappings
 
 ### polinaserial-1.1.5
 * Now terminal title is set to current device name
