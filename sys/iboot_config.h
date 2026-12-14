@@ -988,6 +988,7 @@ static const iboot_hmac_config_t iboot_hmac_config[] = {
     {0x238f42ca27aa82c7, "platform/s8000/reconfig.c"},
     {0x2416ac84b024e958, "target/elbaref/include/target/powerconfig.h"},
     {0x24275cc37f5e959f, "drivers/display/pinot/pinot.c"},
+    {0x24aa1e83d3fcdb89, "drivers/analogix/displayport/displayport_v1.c"},
     {0x24c30ef4b8581c32, "drivers/flash_nand/OAM/WMROAM.h"},
     {0x24ceebc687915739, "include/drivers/power.h"},
     {0x256c39585f4ff7f2, "sys/tests-sha384.c"},
