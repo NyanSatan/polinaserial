@@ -459,7 +459,7 @@ static void help(const char *program_name) {
 
     printf("args can also be set via " APP_ARGS_ENV_VAR " env variable, for instance:\n");
     printf("\n");
-    printf("\texport "APP_ARGS_ENV_VAR"=\"-nki -u 20000\"\n");
+    printf("\texport " APP_ARGS_ENV_VAR "=\"-nki -u 20000\"\n");
     printf("\n");
     printf("env args can be disabled via " APP_ARGS_DISABLE_ENV_VAR "=1 var\n");
     printf("\n");
